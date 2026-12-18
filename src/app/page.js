@@ -15,9 +15,16 @@ import { groupArticlesByCategory, takeCategoryStories } from "@/lib/sections";
 export const metadata = {
   alternates: {
     canonical: SITE_URL,
+    languages: {
+      "bn-BD": SITE_URL,
+      "x-default": SITE_URL,
+    },
     types: {
       "application/rss+xml": [
         { url: `${SITE_URL}/rss.xml`, title: `${BRAND.banglaName} RSS Feed` },
+      ],
+      "text/plain": [
+        { url: `${SITE_URL}/llms.txt`, title: `${BRAND.name} LLMs Index` },
       ],
     },
   },
