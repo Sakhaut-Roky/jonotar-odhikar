@@ -49,11 +49,25 @@ export const metadata = {
   category: "news",
   alternates: {
     canonical: SITE_URL,
+    languages: {
+      "bn-BD": SITE_URL,
+      "x-default": SITE_URL,
+    },
     types: {
       "application/rss+xml": [
         { url: `${SITE_URL}/rss.xml`, title: `${BRAND.banglaName} RSS Feed` },
       ],
+      "text/plain": [
+        { url: `${SITE_URL}/llms.txt`, title: `${BRAND.name} LLMs Index` },
+      ],
     },
+  },
+  other: {
+    "geo.region": "BD",
+    "geo.placename": "Dhaka, Bangladesh",
+    "geo.position": "23.8103;90.4125",
+    ICBM: "23.8103, 90.4125",
+    "content-language": "bn-BD",
   },
   robots: {
     index: true,
@@ -97,11 +111,27 @@ const organizationSchema = {
       "@type": "NewsMediaOrganization",
       "@id": `${SITE_URL}/#organization`,
       name: BRAND.name,
-      alternateName: BRAND.banglaName,
+      alternateName: [BRAND.banglaName, "Jonotar Odhikar", "jonotarodhikar.com"],
       url: SITE_URL,
       slogan: BRAND.tagline,
       description: BRAND.description,
       email: BRAND.email,
+      inLanguage: ["bn-BD", "bn"],
+      areaServed: {
+        "@type": "Country",
+        name: "Bangladesh",
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Dhaka",
+        addressRegion: "Dhaka Division",
+        addressCountry: "BD",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 23.8103,
+        longitude: 90.4125,
+      },
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}${BRAND.logoPath}`,
@@ -113,9 +143,21 @@ const organizationSchema = {
         "@type": "ContactPoint",
         contactType: "editorial",
         email: BRAND.email,
+        areaServed: "BD",
         availableLanguage: ["bn-BD", "en"],
       },
+      knowsAbout: [
+        "Bangladesh News",
+        "Bangla Online Journalism",
+        "Bangladesh Politics",
+        "Bangladesh Economy",
+        "Bangladesh 64 Districts News",
+        "Public Rights and Civic Affairs",
+      ],
+      masthead: `${SITE_URL}/about`,
       publishingPrinciples: `${SITE_URL}/about`,
+      ethicsPolicy: `${SITE_URL}/ethics`,
+      correctionsPolicy: `${SITE_URL}/contact`,
       privacyPolicy: `${SITE_URL}/privacy`,
     },
     {

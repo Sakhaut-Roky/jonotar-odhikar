@@ -175,3 +175,12 @@ test("detail lookups encode a Bangla slug exactly once and distinguish missing f
   assert.equal(failed.notFound, false);
   assert.equal(failed.error, true);
 });
+
+test("normalization preserves updatedISO for NewsArticle dateModified SEO schema", () => {
+  const data = normalizeArticle({
+    ...article,
+    updated_at: "2026-11-10T08:15:00Z",
+  });
+  assert.equal(data.updatedISO, "2026-11-10T08:15:00Z");
+  assert.equal(data.slug, article.slug);
+});

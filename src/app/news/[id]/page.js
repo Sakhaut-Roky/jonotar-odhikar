@@ -33,11 +33,30 @@ export async function generateMetadata({ params }) {
   const canonical = `${SITE_URL}/news/${encodeURIComponent(article.id)}`;
   const description = article.subtitle || article.content[0] || BRAND.description;
   const ogImg = article.image || `${SITE_URL}${BRAND.ogImagePath}`;
+  const sectionLabel =
+    categoryDisplayName(article.category, article.categoryLabel) || "সংবাদ";
+  const districtNames = Array.isArray(article.districts)
+    ? article.districts.map((d) => d.name).filter(Boolean)
+    : [];
+  const keywords = [
+    sectionLabel,
+    ...districtNames,
+    BRAND.banglaName,
+    BRAND.name,
+    "বাংলাদেশ সংবাদ",
+  ].filter(Boolean);
 
   return {
     title: article.title,
     description,
-    alternates: { canonical },
+    keywords,
+    alternates: {
+      canonical,
+      languages: {
+        "bn-BD": canonical,
+        "x-default": canonical,
+      },
+    },
     openGraph: {
       type: "article",
       url: canonical,
@@ -46,15 +65,15 @@ export async function generateMetadata({ params }) {
       siteName: BRAND.name,
       locale: "bn_BD",
       publishedTime: article.publishedISO || undefined,
-      section:
-        categoryDisplayName(article.category, article.categoryLabel) ||
-        undefined,
+      modifiedTime: article.updatedISO || article.publishedISO || undefined,
+      section: sectionLabel,
+      tags: keywords,
       authors: article.author ? [article.author] : [BRAND.banglaName],
       images: [
         {
           url: ogImg,
           width: 1200,
-          height: 650,
+          height: 630,
           alt: article.title,
         },
       ],
@@ -104,29 +123,60 @@ export default async function NewsDetailPage({ params }) {
           ),
         ].slice(0, 6);
 
+  const sectionLabel =
+    categoryDisplayName(article.category, article.categoryLabel) || "সংবাদ";
+  const districtNames = Array.isArray(article.districts)
+    ? article.districts.map((d) => d.name).filter(Boolean)
+    : [];
+  const wordCount = Array.isArray(article.content)
+    ? article.content.join(" ").trim().split(/\s+/).filter(Boolean).length
+    : 0;
+
   const newsArticleSchema = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+    url: canonical,
     headline: article.title,
     description: article.subtitle || article.content[0] || BRAND.description,
+    abstract: article.aiSummary || article.subtitle || undefined,
     image: [article.image || `${SITE_URL}${BRAND.ogImagePath}`],
     datePublished: article.publishedISO || undefined,
-    dateModified: article.publishedISO || undefined,
+    dateModified: article.updatedISO || article.publishedISO || undefined,
     inLanguage: "bn-BD",
-    articleSection:
-      categoryDisplayName(article.category, article.categoryLabel) || "সংবাদ",
+    isAccessibleForFree: true,
+    articleSection: sectionLabel,
+    ...(wordCount > 0 ? { wordCount } : {}),
+    keywords: [sectionLabel, ...districtNames, BRAND.banglaName, "বাংলাদেশ"]
+      .filter(Boolean)
+      .join(", "),
+    contentLocation: {
+      "@type": "Place",
+      name:
+        districtNames.length > 0
+          ? `${districtNames.join(", ")}, Bangladesh`
+          : "Bangladesh",
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", ".journal-article-body p:first-of-type"],
+    },
     author: {
       "@type": "Person",
       name: article.author || BRAND.banglaName,
+      url: `${SITE_URL}/about`,
     },
     publisher: {
       "@type": "NewsMediaOrganization",
       "@id": `${SITE_URL}/#organization`,
       name: BRAND.name,
+      alternateName: BRAND.banglaName,
+      url: SITE_URL,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}${BRAND.emblemPath}`,
+        url: `${SITE_URL}${BRAND.logoPath}`,
+        width: 512,
+        height: 512,
       },
     },
     ...(article.audioUrl

@@ -1,5 +1,5 @@
 import { getNewsDataset } from "@/lib/news";
-import { BRAND, SITE_URL } from "@/lib/brand";
+import { BRAND, SITE_URL, categoryDisplayName } from "@/lib/brand";
 
 function escapeXml(str = "") {
   return String(str)
@@ -17,12 +17,20 @@ export async function GET() {
     const t = new Date(a.publishedISO || 0).getTime();
     return Number.isFinite(t) && t >= cutoff;
   });
-  const list = (recent.length > 0 ? recent : articles.slice(0, 40)).slice(0, 1000);
+  const list = (recent.length > 0 ? recent : articles.slice(0, 50)).slice(0, 1000);
 
   const urls = list
     .map((a) => {
       const loc = `${SITE_URL}/news/${encodeURIComponent(a.id)}`;
       const pubDate = a.publishedISO || new Date().toISOString();
+      const cat = categoryDisplayName(a.category, a.categoryLabel);
+      const districts = Array.isArray(a.districts)
+        ? a.districts.map((d) => d.name).filter(Boolean)
+        : [];
+      const keywords = [cat, ...districts, "বাংলাদেশ", BRAND.banglaName]
+        .filter(Boolean)
+        .slice(0, 8)
+        .join(", ");
       const imageBlock = a.image
         ? `\n    <image:image><image:loc>${escapeXml(a.image)}</image:loc><image:title>${escapeXml(a.title)}</image:title></image:image>`
         : "";
@@ -30,11 +38,12 @@ export async function GET() {
     <loc>${escapeXml(loc)}</loc>
     <news:news>
       <news:publication>
-        <news:name>${escapeXml(BRAND.name)}</news:name>
+        <news:name>${escapeXml(BRAND.banglaName)}</news:name>
         <news:language>bn</news:language>
       </news:publication>
       <news:publication_date>${escapeXml(pubDate)}</news:publication_date>
       <news:title>${escapeXml(a.title)}</news:title>
+      <news:keywords>${escapeXml(keywords)}</news:keywords>
     </news:news>${imageBlock}
   </url>`;
     })

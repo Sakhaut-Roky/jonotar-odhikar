@@ -41,7 +41,13 @@ export async function generateMetadata({ params }) {
   return {
     title: `${titleName} — সর্বশেষ সংবাদ`,
     description,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      languages: {
+        "bn-BD": canonical,
+        "x-default": canonical,
+      },
+    },
     openGraph: {
       title: `${titleName} | ${BRAND.banglaName}`,
       description,
@@ -136,6 +142,8 @@ export default async function CategoryPage({ params, searchParams }) {
     name: `${sectionName} — ${BRAND.banglaName}`,
     url: canonical,
     inLanguage: "bn-BD",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: slice.length,

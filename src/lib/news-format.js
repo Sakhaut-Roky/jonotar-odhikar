@@ -63,6 +63,7 @@ export function normalizeArticle(article) {
       ?.map((p) => (typeof p === "string" ? safeUrl(p) : safeUrl(p.url)))
       .filter(Boolean),
     publishedISO: published || "",
+    updatedISO: article.updated_at || published || "",
     publicationDate: publicationDate(published),
     publishedAt: publicationDate(published)
       ? new Date(published).toLocaleDateString("bn-BD", {
