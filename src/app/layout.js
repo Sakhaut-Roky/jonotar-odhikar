@@ -69,6 +69,9 @@ export const metadata = {
     ICBM: "23.8103, 90.4125",
     "content-language": "bn-BD",
   },
+  verification: {
+    google: "A7eL_z5DbNlql0bKKQm9RmjAn8vCrUnTEKB-eqes0ZE",
+  },
   robots: {
     index: true,
     follow: true,
