@@ -11,7 +11,6 @@ import {
   ChevronLeft,
   ChevronRight,
   MapPin,
-  ShieldCheck,
   Sun,
   Moon,
   Rss,
@@ -148,13 +147,6 @@ export default function Header({ showTicker = false }) {
             >
               <Rss className="h-3 w-3 text-[#E8C05A]" />
               <span>RSS</span>
-            </Link>
-            <Link
-              href="/admin/login"
-              className="inline-flex items-center gap-1 rounded border border-[#D4A33A]/60 bg-[#123175] hover:bg-[#D4A33A] hover:text-[#0B1F4D] px-2.5 py-0.5 text-[11px] font-bold transition-colors"
-            >
-              <ShieldCheck className="h-3 w-3" />
-              <span>এডিটরিয়াল ডেস্ক</span>
             </Link>
             <button
               type="button"
@@ -602,16 +594,8 @@ export default function Header({ showTicker = false }) {
               ))}
             </div>
 
-            <div className="border-t border-[#DCE2EE] dark:border-[#1E3156] p-4 space-y-2">
-              <Link
-                href="/admin/login"
-                onClick={() => setDrawerOpen(false)}
-                className="flex items-center justify-center gap-2 w-full rounded bg-[#123175] hover:bg-[#C61E24] py-2 text-xs font-bold text-white transition-colors"
-              >
-                <ShieldCheck className="h-4 w-4 text-[#E8C05A]" />
-                <span>এডিটরিয়াল ডেস্ক লগইন</span>
-              </Link>
-              <div className="flex flex-wrap gap-2 pt-2 text-xs text-[#475569] dark:text-slate-400">
+            <div className="border-t border-[#DCE2EE] dark:border-[#1E3156] p-4">
+              <div className="flex flex-wrap gap-2 text-xs text-[#475569] dark:text-slate-400">
                 <Link href="/about" onClick={() => setDrawerOpen(false)} className="hover:underline">
                   আমাদের সম্পর্কে
                 </Link>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUp, Mail, MapPin, ShieldCheck, Globe } from "lucide-react";
+import { ArrowUp, Mail, MapPin, Globe } from "lucide-react";
 import { BRAND, SITE_URL } from "@/lib/brand";
 import {
   FacebookIcon,
@@ -90,13 +90,6 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-wrap md:justify-end items-center gap-2.5 pt-1">
-            <Link
-              href="/admin/login"
-              className="inline-flex items-center gap-1.5 rounded border border-[#D4A33A]/50 bg-[#123175] hover:bg-[#D4A33A] hover:text-[#0B1F4D] px-3 py-1.5 text-xs font-bold transition-colors"
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>এডিটরিয়াল ডেস্ক</span>
-            </Link>
             <Link
               href="/rss.xml"
               className="rounded border border-white/20 bg-white/10 hover:bg-white/20 px-3 py-1.5 text-xs font-bold transition-colors"
