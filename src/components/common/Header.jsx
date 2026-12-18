@@ -206,12 +206,12 @@ export default function Header({ showTicker = false }) {
       {/* Signature Crest + Wordmark Masthead */}
       <div className="bg-gradient-to-b from-[#FAF9F5] to-white dark:from-[#0C1833] dark:to-[#081124] border-b border-[#DCE2EE] dark:border-[#1E3156]">
         <div className="site-container py-3.5 sm:py-4 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center justify-between w-full md:w-auto gap-3">
+          <div className="flex items-center justify-between w-full md:w-auto gap-2 min-w-0">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="সব সংবাদের বিভাগ খুলুন"
-              className="md:hidden inline-flex items-center gap-1.5 rounded border border-[#CBD5E1] dark:border-[#243B6B] bg-white dark:bg-[#0F1C38] px-2.5 py-1.5 text-xs font-bold text-[#0B1F4D] dark:text-white"
+              className="md:hidden shrink-0 inline-flex items-center gap-1 rounded border border-[#CBD5E1] dark:border-[#243B6B] bg-white dark:bg-[#0F1C38] px-2 py-1.5 text-xs font-bold text-[#0B1F4D] dark:text-white"
             >
               <Menu className="h-4 w-4 text-[#123175] dark:text-[#E8C05A]" />
               <span>বিভাগ</span>
@@ -219,22 +219,22 @@ export default function Header({ showTicker = false }) {
 
             <Link
               href="/"
-              className="inline-flex items-center gap-3 sm:gap-4 group"
+              className="inline-flex items-center gap-2 sm:gap-4 group min-w-0"
             >
               <img
                 src={BRAND.logoPath}
                 alt={`${BRAND.banglaName} (${BRAND.name})`}
-                className="h-14 w-14 sm:h-[74px] sm:w-[74px] object-contain shrink-0 drop-shadow-[0_3px_10px_rgba(18,49,117,0.22)] transition-transform duration-200 group-hover:scale-[1.03]"
+                className="h-11 w-11 sm:h-[74px] sm:w-[74px] object-contain shrink-0 drop-shadow-[0_3px_10px_rgba(18,49,117,0.22)] transition-transform duration-200 group-hover:scale-[1.03]"
               />
-              <div className="text-left">
+              <div className="text-left min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="font-display-bn text-[24px] sm:text-[34px] font-black leading-none tracking-tight text-[#0B1F4D] dark:text-white group-hover:text-[#123175] dark:group-hover:text-[#E8C05A] transition-colors">
+                  <span className="font-display-bn text-[19px] sm:text-[34px] font-black leading-none tracking-tight text-[#0B1F4D] dark:text-white group-hover:text-[#123175] dark:group-hover:text-[#E8C05A] transition-colors truncate">
                     {BRAND.banglaName}
                   </span>
                 </div>
-                <div className="mt-1 flex items-center gap-2">
-                  <span className="h-[3px] w-7 rounded-full bg-[#C61E24]" />
-                  <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#9A6F18] dark:text-[#E8C05A]">
+                <div className="mt-1 flex items-center gap-1.5 sm:gap-2">
+                  <span className="h-[3px] w-4 sm:w-7 rounded-full bg-[#C61E24] shrink-0" />
+                  <span className="text-[9px] sm:text-[11px] font-extrabold uppercase tracking-[0.08em] sm:tracking-[0.18em] text-[#9A6F18] dark:text-[#E8C05A] truncate">
                     {BRAND.domainLabel}
                   </span>
                   <span className="hidden sm:inline text-[#CBD5E1] dark:text-[#2D4373]">|</span>
@@ -249,7 +249,7 @@ export default function Header({ showTicker = false }) {
               type="button"
               onClick={() => setSearchOpen((o) => !o)}
               aria-label="খুঁজুন"
-              className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded border border-[#CBD5E1] dark:border-[#243B6B] bg-white dark:bg-[#0F1C38] text-[#0B1F4D] dark:text-white"
+              className="md:hidden shrink-0 inline-flex h-8 w-8 items-center justify-center rounded border border-[#CBD5E1] dark:border-[#243B6B] bg-white dark:bg-[#0F1C38] text-[#0B1F4D] dark:text-white"
             >
               <Search className="h-4 w-4" />
             </button>

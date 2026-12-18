@@ -151,7 +151,7 @@ export default function Footer() {
             ))}
           </div>
 
-          <p className="text-[11px] text-white/70 text-center md:text-right">
+          <p className="text-[11px] text-white/70 text-center md:text-right md:pr-12">
             © {new Date().getFullYear()} {BRAND.banglaName} ({BRAND.domainLabel}) · সর্বস্বত্ব সংরক্ষিত
           </p>
         </div>
