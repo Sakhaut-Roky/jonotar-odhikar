@@ -71,6 +71,9 @@ export const metadata = {
   },
   verification: {
     google: "A7eL_z5DbNlql0bKKQm9RmjAn8vCrUnTEKB-eqes0ZE",
+    other: {
+      "msvalidate.01": "DD8BEF5C4A6E5AB9BBEE3BE91BFAD300",
+    },
   },
   robots: {
     index: true,
