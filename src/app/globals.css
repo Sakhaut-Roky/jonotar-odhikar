@@ -1,0 +1,233 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "ajpFont";
+  src: url("/fonts/ajp/ajp-300.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ajpFont";
+  src: url("/fonts/ajp/ajp-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ajpFont";
+  src: url("/fonts/ajp/ajp-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ajpFont";
+  src: url("/fonts/ajp/ajp-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ajpFont";
+  src: url("/fonts/ajp/ajp-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Jonotar Odhikar (জনতার অধিকার) Emblem-Matched Civic Editorial Identity */
+  --jo-navy: #123175;
+  --jo-navy-dark: #0b1f4d;
+  --jo-navy-deep: #071536;
+  --jo-gold: #d4a33a;
+  --jo-gold-light: #e8c05a;
+  --jo-gold-soft: #fbf6e8;
+  --jo-crimson: #c61e24;
+  --jo-crimson-deep: #9e1419;
+  --paper: #faf9f5;
+  --surface: #ffffff;
+  --surface-soft: #f2f4f9;
+  --surface-warm: #fbf6e8;
+  --ink: #0d172a;
+  --ink-soft: #475569;
+  --rule: #dce2ee;
+  --font-bangla: var(--font-hind-siliguri), "ajpFont", system-ui, -apple-system, sans-serif;
+  --font-display-bn: var(--font-noto-serif-bengali), "ajpFont", Georgia, serif;
+}
+
+.dark {
+  --paper: #081124;
+  --surface: #0f1c38;
+  --surface-soft: #142547;
+  --surface-warm: #1a2742;
+  --ink: #f1f5f9;
+  --ink-soft: #94a3b8;
+  --rule: #1e3156;
+}
+
+@theme {
+  --color-jo-navy: #123175;
+  --color-jo-navy-dark: #0b1f4d;
+  --color-jo-gold: #d4a33a;
+  --color-jo-crimson: #c61e24;
+  --font-bangla: var(--font-hind-siliguri), "ajpFont", system-ui, sans-serif;
+  --font-display-bn: var(--font-noto-serif-bengali), "ajpFont", Georgia, serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-bangla);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--jo-gold);
+    outline-offset: 2px;
+  }
+}
+
+.font-display-bn {
+  font-family: var(--font-display-bn);
+}
+
+.site-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Signature Jonotar Odhikar Section Header: Civic Navy + Sovereign Gold Accent */
+.jo-sec-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--jo-navy);
+  margin-bottom: 0.95rem;
+}
+
+.dark .jo-sec-header {
+  border-bottom-color: var(--jo-gold);
+}
+
+.jo-sec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--jo-navy);
+  color: #ffffff;
+  border-left: 4px solid var(--jo-gold);
+  font-family: var(--font-display-bn);
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  padding: 0.38rem 0.9rem;
+  border-radius: 2px 3px 0 0;
+}
+
+.jo-sec-header.is-red {
+  border-bottom-color: var(--jo-crimson);
+}
+
+.jo-sec-header.is-red .jo-sec-badge {
+  background-color: var(--jo-crimson);
+  border-left-color: var(--jo-gold-light);
+}
+
+.jo-sec-header.is-gold {
+  border-bottom-color: var(--jo-gold);
+}
+
+.jo-sec-header.is-gold .jo-sec-badge {
+  background-color: var(--jo-navy-dark);
+  border-left-color: var(--jo-crimson);
+}
+
+/* Audio Progress Slider */
+.polymath-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.polymath-range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.polymath-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #d4a33a;
+  border: 2px solid #ffffff;
+  margin-top: -4.5px;
+}
+
+/* Article Long-Read Bangla Prose (Used by Font Size +/- controls) */
+.journal-article-body {
+  font-family: var(--font-display-bn);
+  font-size: 19px;
+  line-height: 1.9;
+  color: var(--ink);
+}
+
+.journal-article-body p + p {
+  margin-top: 1.25em;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print,
+  .public-ad {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
