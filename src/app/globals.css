@@ -2,6 +2,16 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @font-face {
+  font-family: "JonotarBanglaDigits";
+  src: url("/fonts/bangla-digits/noto-bn-digits.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+09E6-09EF;
+  size-adjust: 106%;
+}
+
+@font-face {
   font-family: "ajpFont";
   src: url("/fonts/ajp/ajp-300.woff2") format("woff2");
   font-weight: 300;
@@ -54,8 +64,8 @@
   --ink: #0d172a;
   --ink-soft: #475569;
   --rule: #dce2ee;
-  --font-bangla: var(--font-hind-siliguri), "ajpFont", system-ui, -apple-system, sans-serif;
-  --font-display-bn: var(--font-noto-serif-bengali), "ajpFont", Georgia, serif;
+  --font-bangla: "JonotarBanglaDigits", var(--font-noto-sans-bengali), "ajpFont", system-ui, -apple-system, sans-serif;
+  --font-display-bn: "JonotarBanglaDigits", var(--font-noto-serif-bengali), "ajpFont", Georgia, serif;
 }
 
 .dark {
@@ -73,8 +83,8 @@
   --color-jo-navy-dark: #0b1f4d;
   --color-jo-gold: #d4a33a;
   --color-jo-crimson: #c61e24;
-  --font-bangla: var(--font-hind-siliguri), "ajpFont", system-ui, sans-serif;
-  --font-display-bn: var(--font-noto-serif-bengali), "ajpFont", Georgia, serif;
+  --font-bangla: "JonotarBanglaDigits", var(--font-noto-sans-bengali), "ajpFont", system-ui, sans-serif;
+  --font-display-bn: "JonotarBanglaDigits", var(--font-noto-serif-bengali), "ajpFont", Georgia, serif;
 }
 
 @layer base {
@@ -89,6 +99,7 @@
     background-color: var(--paper);
     color: var(--ink);
     font-family: var(--font-bangla);
+    font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;

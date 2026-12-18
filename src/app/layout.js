@@ -1,15 +1,15 @@
 import "./globals.css";
-import { Hind_Siliguri, Noto_Serif_Bengali } from "next/font/google";
+import { Noto_Sans_Bengali, Noto_Serif_Bengali } from "next/font/google";
 import NewsProvider from "@/components/news/NewsProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import JsonLd from "@/components/seo/JsonLd";
 import { BRAND, SITE_URL } from "@/lib/brand";
 import { getNewsDataset } from "@/lib/news";
 
-const hindSiliguri = Hind_Siliguri({
+const notoSansBengali = Noto_Sans_Bengali({
   subsets: ["bengali", "latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-hind-siliguri",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-noto-sans-bengali",
   display: "swap",
 });
 
@@ -144,7 +144,7 @@ export default async function RootLayout({ children }) {
   return (
     <html
       lang="bn"
-      className={`${hindSiliguri.variable} ${notoSerifBengali.variable}`}
+      className={`${notoSansBengali.variable} ${notoSerifBengali.variable}`}
       suppressHydrationWarning
     >
       <head>
